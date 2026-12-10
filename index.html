@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual Labs | No-Load & Blocked-Rotor Testing of Synchronous Condensers</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- TOP HEADER (IITK Virtual Labs Theme) -->
+  <header class="header no-print">
+    <div class="header-left">
+      <button id="menuBtn" class="menu-btn" aria-label="Toggle Menu">&#9776;</button>
+      <div class="logo-area">
+        <span class="logo-blue">Virtual</span> <span class="logo-green">Labs</span>
+        <div class="logo-sub">An MoE Govt of India Initiative</div>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="stars" id="starBox" title="Rate this Virtual Lab">
+        <span data-n="1">&#9733;</span>
+        <span data-n="2">&#9733;</span>
+        <span data-n="3">&#9733;</span>
+        <span data-n="4">&#9733;</span>
+        <span data-n="5">&#9734;</span>
+      </div>
+      <button class="blue-pill" onclick="alert('Thank you for rating this Virtual Lab!')">Rate Me</button>
+      <button class="blue-pill" onclick="openSection('feedback')">Report a Bug</button>
+    </div>
+  </header>
+
+  <!-- ORANGE TOP BAR -->
+  <div class="orange-bar no-print"></div>
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb no-print">
+    Electrical Engineering &rsaquo; Synchronous Machines Lab &rsaquo; Experiments
+  </div>
+
+  <!-- MAIN CONTAINER -->
+  <div class="container">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar no-print" id="sidebar">
+      <button class="nav-btn active" onclick="openSection('aim', this)">Aim</button>
+      <button class="nav-btn" onclick="openSection('theory', this)">Theory</button>
+      <button class="nav-btn" onclick="openSection('pretest', this)">Pretest</button>
+      <button class="nav-btn" onclick="openSection('procedure', this)">Procedure</button>
+      <button class="nav-btn" onclick="openSection('simulation', this)">Simulation</button>
+      <button class="nav-btn" onclick="openSection('posttest', this)">Posttest</button>
+      <button class="nav-btn" onclick="openSection('references', this)">References</button>
+      <button class="nav-btn" onclick="openSection('feedback', this)">Feedback</button>
+    </aside>
+
+    <!-- RIGHT CONTENT -->
+    <main class="main-content">
+      <h1 class="main-title">No-Load and Blocked-Rotor Testing of Large Synchronous Condensers</h1>
+
+      <!-- 1. AIM -->
+      <section id="aim" class="page-section active">
+        <p>
+          To perform the <strong>No-Load Test</strong> and <strong>Blocked-Rotor Test</strong> on a large
+          three-phase Synchronous Condenser (50 MVA, 11 kV, 50 Hz, 4-Pole) to study its reactive power (MVAR)
+          control and determine its Synchronous Impedance (<em>Z<sub>s</sub></em>), Effective Armature Resistance
+          (<em>R<sub>a</sub></em>), and Synchronous Reactance (<em>X<sub>s</sub></em>).
+        </p>
+      </section>
+
+      <!-- 2. THEORY -->
+      <section id="theory" class="page-section">
+        <h2>1. What is a Synchronous Condenser?</h2>
+        <p>
+          A Synchronous Condenser is a three-phase synchronous motor running at synchronous speed (1500 RPM for 4-pole, 50 Hz)
+          without any mechanical load on its shaft. By changing its DC field excitation current (<em>I<sub>f</sub></em>),
+          it can either absorb reactive power (under-excited) or supply reactive power (over-excited) to stabilize grid voltage.
+        </p>
+
+        <h2>2. No-Load Test</h2>
+        <p>
+          The machine runs freely at 1500 RPM. We vary the DC Field Current (<em>I<sub>f</sub></em>) and observe the
+          Armature Current (<em>I<sub>a</sub></em>) and Reactive Power (<em>Q</em>). At normal excitation (Unity PF),
+          armature current is minimum.
+        </p>
+
+        <h2>3. Blocked-Rotor Test</h2>
+        <p>
+          The rotor shaft is locked (0 RPM) and a small reduced voltage (<em>V<sub>br</sub></em>) is applied to the stator.
+          From the measured current (<em>I<sub>br</sub></em>) and power (<em>P<sub>br</sub></em>), we calculate:
+        </p>
+        <div class="formula-box">
+          <p><strong>Phase Voltage:</strong> V<sub>ph</sub> = (V<sub>br</sub> &times; 1000) / &radic;3</p>
+          <p><strong>Synchronous Impedance:</strong> Z<sub>s</sub> = V<sub>ph</sub> / I<sub>br</sub></p>
+          <p><strong>Armature Resistance:</strong> R<sub>a</sub> = P<sub>br</sub> / (3 &times; I<sub>br</sub><sup>2</sup>)</p>
+          <p><strong>Synchronous Reactance:</strong> X<sub>s</sub> = &radic;(Z<sub>s</sub><sup>2</sup> &minus; R<sub>a</sub><sup>2</sup>)</p>
+        </div>
+      </section>
+
+      <!-- 3. PRETEST (8 Questions with Right Answer & Explanation) -->
+      <section id="pretest" class="page-section">
+        <h2>Pretest</h2>
+        <p class="quiz-intro">Select the correct option for each question and click <strong>Submit Pretest</strong> to view your score, right answers, and explanations.</p>
+        <div id="pretestContainer"></div>
+        <div class="quiz-btn-row">
+          <button type="button" class="btn blue" onclick="submitQuiz('pre')">Submit Pretest</button>
+          <button type="button" class="btn gray" onclick="resetQuiz('pre')">Reset Pretest</button>
+        </div>
+        <p id="preResult" class="result-msg"></p>
+      </section>
+
+      <!-- 4. PROCEDURE -->
+      <section id="procedure" class="page-section">
+        <h2>Step-by-Step Procedure</h2>
+        <ol class="step-list">
+          <li>Go to the <strong>Simulation</strong> tab.</li>
+          <li>Click the green <strong>START</strong> button to initialize the lab apparatus.</li>
+          <li>Select the test mode: <strong>No-Load Test</strong> or <strong>Blocked-Rotor Test</strong>.</li>
+          <li>Click <strong>Power ON</strong> to energize the synchronous condenser.</li>
+          <li>Use the <strong>Slider</strong> (mouse) or <strong>Input Box</strong> (keyboard) to vary Field Current (<em>I<sub>f</sub></em>) or Reduced Voltage (<em>V<sub>br</sub></em>).</li>
+          <li>Click <strong>Add Reading to Table</strong> (or press <strong>Enter</strong>) to record readings into the Observation Table.</li>
+          <li>Fill in your Name &amp; Roll Number and click <strong>Print Result (PDF)</strong> to save/print the report.</li>
+        </ol>
+      </section>
+
+      <!-- 5. SIMULATION -->
+      <section id="simulation" class="page-section">
+
+        <!-- Red Open Procedure Button -->
+        <div class="no-print">
+          <button class="red-btn" onclick="toggleProcedure()">&#9776; Open Procedure</button>
+          <div id="simProcBox" class="proc-popup" style="display:none;">
+            <strong>Steps:</strong> 1) Click <b>START</b> &rarr; 2) Choose <b>No-Load</b> or <b>Blocked-Rotor</b> &rarr;
+            3) Click <b>Power ON</b> &rarr; 4) Move slider or type value &rarr; 5) Click <b>Add Reading to Table</b> &rarr;
+            6) Click <b>Print Result (PDF)</b>.
+          </div>
+        </div>
+
+        <!-- Simulation Workbench -->
+        <div class="sim-card no-print">
+
+          <!-- Top Controls -->
+          <div class="sim-top-controls">
+            <button id="startBtn" class="btn green" onclick="startExperiment()">START</button>
+            <button id="powerBtn" class="btn gray" onclick="togglePower()" disabled>Power: OFF</button>
+            <select id="testMode" class="mode-select" onchange="changeMode()" disabled>
+              <option value="noload">Test 1: No-Load Test (V-Curve)</option>
+              <option value="blocked">Test 2: Blocked-Rotor Test (Impedance)</option>
+            </select>
+            <button class="btn gray" onclick="resetSimulation()">Reset</button>
+          </div>
+
+          <!-- Visual + Input Panel -->
+          <div class="sim-body">
+
+            <!-- Left: Machine Visual -->
+            <div class="machine-box">
+              <div class="rotor-circle" id="rotorWheel">
+                <div class="rotor-bar"></div>
+                <div class="rotor-bar bar2"></div>
+                <div class="rotor-hub">SC</div>
+              </div>
+              <p id="statusText" class="status-text">Status: Click START to begin</p>
+            </div>
+
+            <!-- Right: Input & Live Output -->
+            <div class="control-box">
+              <label id="inputLabel" for="mainInput"><strong>DC Field Current I<sub>f</sub> (A):</strong></label>
+              <div class="input-row">
+                <input type="range" id="mainSlider" min="1" max="10" step="0.5" value="5" disabled oninput="syncFromSlider()" />
+                <input type="number" id="mainInput" min="1" max="10" step="0.5" value="5" disabled oninput="syncFromNumber()" />
+              </div>
+              <small class="hint">Tip: Mouse se slider chalayein ya keyboard se number type karke Enter dabayein.</small>
+
+              <!-- 4 Live Output Boxes -->
+              <div class="output-grid">
+                <div class="out-box">
+                  <span id="lbl1">Armature Current (Ia)</span>
+                  <strong id="val1">--</strong>
+                </div>
+                <div class="out-box">
+                  <span id="lbl2">Active Power (P)</span>
+                  <strong id="val2">--</strong>
+                </div>
+                <div class="out-box">
+                  <span id="lbl3">Reactive Power (Q)</span>
+                  <strong id="val3">--</strong>
+                </div>
+                <div class="out-box">
+                  <span id="lbl4">Operating State</span>
+                  <strong id="val4">--</strong>
+                </div>
+              </div>
+
+              <button id="addBtn" class="btn blue full-btn" onclick="addReading()" disabled>+ Add Reading to Table</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- OBSERVATION TABLE & PRINT RESULT AREA -->
+        <div class="result-area">
+          <div class="print-header">
+            <h2>VIRTUAL LABS — EXPERIMENT RESULT SHEET</h2>
+            <h3>No-Load and Blocked-Rotor Testing of Large Synchronous Condensers</h3>
+            <p>Machine Rating: 50 MVA, 11 kV (L-L), 3-Phase Star, 50 Hz, 4-Pole, 1500 RPM</p>
+          </div>
+
+          <div class="student-row">
+            <div>
+              <label>Student Name:</label>
+              <input type="text" id="stuName" placeholder="Enter Name" />
+            </div>
+            <div>
+              <label>Roll No.:</label>
+              <input type="text" id="stuRoll" placeholder="Enter Roll No." />
+            </div>
+            <div>
+              <label>Date:</label>
+              <input type="text" id="stuDate" readonly />
+            </div>
+          </div>
+
+          <h3>Observation Table</h3>
+          <div class="table-wrap">
+            <table class="obs-table">
+              <thead>
+                <tr>
+                  <th>S.No.</th>
+                  <th>Test Mode</th>
+                  <th>Input Value</th>
+                  <th>Current (A)</th>
+                  <th>Power (kW)</th>
+                  <th>Output (Q / Z<sub>s</sub>)</th>
+                  <th>Status / R<sub>a</sub>, X<sub>s</sub></th>
+                  <th class="no-print">Remove</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody">
+                <tr id="emptyRow">
+                  <td colspan="8">No readings added yet.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="final-result-box" id="finalResultBox">
+            <strong>Final Calculated Parameters:</strong> Record Blocked-Rotor readings to compute Z<sub>s</sub>, R<sub>a</sub>, and X<sub>s</sub>.
+          </div>
+
+          <div class="bottom-actions no-print">
+            <button class="btn orange" onclick="printPDF()">&#128424; Print Result (PDF)</button>
+            <button class="btn red" onclick="clearTable()">Clear Table</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. POSTTEST (8 Questions with Right Answer & Explanation) -->
+      <section id="posttest" class="page-section">
+        <h2>Posttest</h2>
+        <p class="quiz-intro">Select the correct option for each question and click <strong>Submit Posttest</strong> to see the right answers and detailed explanations.</p>
+        <div id="posttestContainer"></div>
+        <div class="quiz-btn-row">
+          <button type="button" class="btn blue" onclick="submitQuiz('post')">Submit Posttest</button>
+          <button type="button" class="btn gray" onclick="resetQuiz('post')">Reset Posttest</button>
+        </div>
+        <p id="postResult" class="result-msg"></p>
+      </section>
+
+      <!-- 7. REFERENCES -->
+      <section id="references" class="page-section">
+        <h2>References</h2>
+        <ol class="step-list">
+          <li>P. S. Bimbhra, <em>Electrical Machinery</em>, Khanna Publishers.</li>
+          <li>S. J. Chapman, <em>Electric Machinery Fundamentals</em>, McGraw-Hill.</li>
+          <li>I. J. Nagrath &amp; D. P. Kothari, <em>Electric Machines</em>, McGraw-Hill India.</li>
+          <li>IEEE Std 115, <em>Guide for Test Procedures for Synchronous Machines</em>.</li>
+        </ol>
+      </section>
+
+      <!-- 8. FEEDBACK -->
+      <section id="feedback" class="page-section">
+        <h2>Feedback</h2>
+        <form id="fbForm" class="fb-form" onsubmit="submitFeedback(event)">
+          <label>Name:</label>
+          <input type="text" id="fbName" required placeholder="Your Name" />
+          <label>Comments:</label>
+          <textarea id="fbText" rows="4" required placeholder="Write your feedback or bug report..."></textarea>
+          <button type="submit" class="btn blue">Submit Feedback</button>
+        </form>
+        <p id="fbResult" class="result-msg"></p>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer no-print">
+    <span>Community Links</span>
+    <span>Contact Us</span>
+    <span>Follow Us</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
